@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmetilesaid.github.io/new/sitemap.xml
+Sitemap: https://pskahmetsaidyarimay.com/sitemap.xml

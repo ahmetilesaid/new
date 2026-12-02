@@ -2,7 +2,7 @@
 
 Kişisel tanıtım sitesi. Sunucu, veritabanı ya da derleme adımı yok; düz HTML ve CSS.
 
-Yayın adresi: https://ahmetilesaid.github.io/new/
+Yayın adresi: https://pskahmetsaidyarimay.com/
 
 | Dosya | İçerik |
 |---|---|
