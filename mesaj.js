@@ -141,7 +141,11 @@
           if (!yanit.ok || !sonuc.success) throw new Error(sonuc.message || "gönderilemedi");
         });
       })
-      .then(function () { basarili(form); })
+      .then(function () {
+        basarili(form);
+        // Ziyaretçi sayacına yalnızca "mesaj gönderildi" bilgisi gider, formdaki bilgiler gitmez.
+        if (window.umami && typeof window.umami.track === "function") window.umami.track("Mesaj gönderildi");
+      })
       .catch(function () {
         durum.textContent = "Mesajınız gönderilemedi. Biraz sonra tekrar deneyin ya da " + TELEFON + " numarasından arayın.";
         dugme.disabled = false;
@@ -192,11 +196,11 @@
     var serit = document.createElement("div");
     serit.className = "hizli-iletisim";
     serit.innerHTML = '<div class="wrap hizli-ic">' +
-      '<a class="hizli-dugme wa" href="' + WHATSAPP + '" target="_blank" rel="noopener" aria-label="WhatsApp\'tan yazın">' +
+      '<a class="hizli-dugme wa" data-umami-event="WhatsApp" href="' + WHATSAPP + '" target="_blank" rel="noopener" aria-label="WhatsApp\'tan yazın">' +
         ikon('<path d="M12 3.5a8.5 8.5 0 0 0-7.37 12.74L3.5 20.5l4.37-1.12A8.5 8.5 0 1 0 12 3.5z"/>' +
           '<path d="M9.2 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.5-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.5.3-1.2.4-2 .1-1.9-.7-3.5-2.2-4.4-4-.5-1-.4-2.4 0-3.4z"/>') +
         '<span>WhatsApp</span></a>' +
-      '<button type="button" class="hizli-dugme mesaj" aria-haspopup="dialog">' +
+      '<button type="button" class="hizli-dugme mesaj" data-umami-event="Mesaj penceresi açıldı" aria-haspopup="dialog">' +
         ikon('<path d="M4 5h16v11H9l-5 4z"/>') + '<span>Mesaj gönderin</span></button>' +
       '</div>';
     serit.querySelector(".mesaj").addEventListener("click", ac);
