@@ -12,16 +12,15 @@ Yayın adresi: https://ahmetilesaid.github.io/new/
 | `gorusmeler.html` | Görüşmeler |
 | `iletisim.html` | İletişim |
 | `style.css` | Bütün sayfaların stili |
-| `mesaj.js` | İletişim penceresi ve mesaj formu |
+| `mesaj.js` | Mesaj formu penceresi |
 | `hakkimda-portre.jpg` | Portre (ana sayfa ve Hakkımda) |
 | `favicon-32.png`, `apple-touch-icon.png` | Sekme ve ana ekran simgeleri |
 
-## İletişim penceresi
+## İletişim
 
-Menüdeki "İletişim" bağlantısı, ana sayfadaki "İletişim" düğmesi ve sağ alttaki "Mesaj gönder" düğmesi aynı pencereyi açar; ziyaretçi bulunduğu sayfadan ayrılmaz. Pencerede WhatsApp, telefon ve Instagram seçenekleri ile mesaj formu var. `iletisim.html` aynı içeriği sayfa olarak gösterir.
-
-- Telefon, WhatsApp numarası, Instagram adı ve WhatsApp'ta hazır gelen mesaj `mesaj.js` dosyasının başında tek yerde durur.
-- Form mesajları Web3Forms üzerinden e-postaya gelir. Erişim anahtarı yine `mesaj.js` dosyasının başındaki `ANAHTAR` satırındadır.
+- Menüdeki "İletişim" bağlantısı `iletisim.html` sayfasını açar. Sayfada WhatsApp ve Instagram düğmeleri var, doğrudan konuşma ekranını açarlar. WhatsApp numarası ve hazır gelen mesaj bu düğmenin bağlantısında (`wa.me/905011451404?text=...`).
+- İletişim sayfasındaki "Site üzerinden mesaj gönderin" düğmesi ve diğer sayfalarda sağ alttaki "Mesaj gönder" düğmesi mesaj formunu bir pencerede açar (`mesaj.js`).
+- Form mesajları Web3Forms üzerinden e-postaya gelir. Erişim anahtarı `mesaj.js` dosyasının başındaki `ANAHTAR` satırındadır.
 
 ## Güncelleme
 
