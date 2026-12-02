@@ -14,6 +14,7 @@
   var ANAHTAR = "59fa63f3-5783-404a-ab1f-3fd49d06d3dd";
   var ADRES = "https://api.web3forms.com/submit";
   var TELEFON = "0501 145 14 04";
+  var WHATSAPP = "https://wa.me/905011451404?text=" + encodeURIComponent("Merhaba, görüşmeler hakkında bilgi almak istiyorum.");
   var YERLER = ["İstanbul", "Bursa", "Online"];
   var sayac = 0;
 
@@ -180,16 +181,25 @@
     d.addEventListener("click", ac);
   });
 
-  // Diğer sayfalarda sağ altta sabit düğme
+  // Diğer sayfalarda hızlı iletişim: bilgisayarda içeriğin sağ kenarında "Mesaj gönderin"
+  // düğmesi, telefonda ekranın altında WhatsApp ve "Mesaj gönderin" şeridi.
   if (!sayfaDugmeleri.length) {
-    var dugme = document.createElement("button");
-    dugme.type = "button";
-    dugme.className = "mesaj-dugme";
-    dugme.setAttribute("aria-haspopup", "dialog");
-    dugme.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">' +
-      '<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
-      '<span>Mesaj gönder</span>';
-    dugme.addEventListener("click", ac);
-    document.body.appendChild(dugme);
+    var ikon = function (ic) {
+      return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>';
+    };
+    var serit = document.createElement("div");
+    serit.className = "hizli-iletisim";
+    serit.innerHTML = '<div class="wrap hizli-ic">' +
+      '<a class="hizli-dugme wa" href="' + WHATSAPP + '" target="_blank" rel="noopener" aria-label="WhatsApp\'tan yazın">' +
+        ikon('<path d="M12 3.5a8.5 8.5 0 0 0-7.37 12.74L3.5 20.5l4.37-1.12A8.5 8.5 0 1 0 12 3.5z"/>' +
+          '<path d="M9.2 8.6c.2-.4.5-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.5-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.5.3-1.2.4-2 .1-1.9-.7-3.5-2.2-4.4-4-.5-1-.4-2.4 0-3.4z"/>') +
+        '<span>WhatsApp</span></a>' +
+      '<button type="button" class="hizli-dugme mesaj" aria-haspopup="dialog">' +
+        ikon('<path d="M4 5h16v11H9l-5 4z"/>') + '<span>Mesaj gönderin</span></button>' +
+      '</div>';
+    serit.querySelector(".mesaj").addEventListener("click", ac);
+    document.body.appendChild(serit);
+    document.body.classList.add("hizli-var");
   }
 })();
