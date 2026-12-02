@@ -1,0 +1,183 @@
+/* Mesaj formu
+   İletişim sayfasında form sayfanın içinde durur. Diğer sayfalarda sağ alttaki
+   "Mesaj gönder" düğmesi aynı formu, sayfadan ayrılmadan bir pencerede açar.
+
+   Mesajlar Web3Forms aracılığıyla e-posta olarak gelir. web3forms.com adresinde
+   mesajların gelmesini istediğin e-posta adresini yaz, gelen erişim anahtarını
+   (Access Key) aşağıdaki ANAHTAR satırına yapıştır. Bu anahtar gizli değildir,
+   sayfanın kaynağında görünmesi sorun olmaz. */
+(function () {
+  "use strict";
+
+  var ANAHTAR = "";
+  var ADRES = "https://api.web3forms.com/submit";
+  var TELEFON = "0501 145 14 04";
+  var YERLER = ["İstanbul", "Bursa", "Online"];
+  var sayac = 0;
+
+  function formOlustur() {
+    var on = "mf" + (++sayac);
+    var form = document.createElement("form");
+    form.className = "mesaj-formu";
+    form.noValidate = true;
+    form.innerHTML =
+      '<div class="alan">' +
+        '<label for="' + on + '-ad">Adınız soyadınız</label>' +
+        '<input id="' + on + '-ad" name="ad" autocomplete="name" required>' +
+        '<p class="alan-hata" id="' + on + '-ad-hata" hidden></p>' +
+      '</div>' +
+      '<div class="alan">' +
+        '<label for="' + on + '-tel">Telefon numaranız</label>' +
+        '<input id="' + on + '-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>' +
+        '<p class="alan-hata" id="' + on + '-tel-hata" hidden></p>' +
+      '</div>' +
+      '<fieldset class="alan secenekler">' +
+        '<legend>Görüşme yeri <span class="istege-bagli">(isteğe bağlı)</span></legend>' +
+        '<div class="secenek-listesi">' +
+          YERLER.map(function (y) {
+            return '<label class="secenek"><input type="radio" name="yer" value="' + y + '"><span>' + y + '</span></label>';
+          }).join("") +
+        '</div>' +
+      '</fieldset>' +
+      '<div class="alan">' +
+        '<label for="' + on + '-mesaj">Mesajınız <span class="istege-bagli">(isteğe bağlı)</span></label>' +
+        '<textarea id="' + on + '-mesaj" name="mesaj" rows="3" maxlength="1500" aria-describedby="' + on + '-ipucu"></textarea>' +
+        '<p class="ipucu" id="' + on + '-ipucu">Ayrıntıları yazmanıza gerek yok, ön görüşmede konuşabiliriz.</p>' +
+      '</div>' +
+      '<div class="alan">' +
+        '<label class="onay"><input type="checkbox" name="onay" id="' + on + '-onay" required>' +
+        '<span>Bilgilerimin yalnızca başvuruma dönüş yapılması için kullanılmasını kabul ediyorum.</span></label>' +
+        '<p class="alan-hata" id="' + on + '-onay-hata" hidden></p>' +
+      '</div>' +
+      '<input type="checkbox" name="botcheck" class="tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button type="submit" class="btn primary">Mesajı gönder</button>' +
+      '<p class="form-durum" role="status" aria-live="polite"></p>';
+    form.addEventListener("submit", gonder);
+    // Ziyaretçi hatalı alanı düzeltmeye başlayınca uyarı kalkar.
+    ["input", "change"].forEach(function (olay) {
+      form.addEventListener(olay, function (e) {
+        if (e.target.getAttribute("aria-invalid") === "true") isaretle(e.target, "");
+      });
+    });
+    return form;
+  }
+
+  function isaretle(input, metin) {
+    var p = input.closest(".alan").querySelector(".alan-hata");
+    p.textContent = metin;
+    p.hidden = !metin;
+    if (metin) {
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", p.id);
+    } else {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+  }
+
+  function denetle(form) {
+    var ad = form.elements.ad, tel = form.elements.telefon, onay = form.elements.onay;
+    var rakam = tel.value.replace(/\D/g, "").length;
+    isaretle(ad, ad.value.trim().length >= 2 ? "" : "Adınızı yazın.");
+    isaretle(tel, rakam >= 10 && rakam <= 13 ? "" : "Size dönebilmem için telefon numaranızı yazın.");
+    isaretle(onay, onay.checked ? "" : "Göndermek için bu kutuyu işaretleyin.");
+    var ilk = form.querySelector('[aria-invalid="true"]');
+    if (ilk) ilk.focus();
+    return !ilk;
+  }
+
+  function basarili(form) {
+    var kutu = document.createElement("div");
+    kutu.className = "form-tamam";
+    kutu.setAttribute("role", "status");
+    kutu.tabIndex = -1;
+    kutu.innerHTML = '<p class="tamam-baslik">Mesajınız bana ulaştı.</p>' +
+      '<p>En kısa sürede verdiğiniz telefon numarasından size dönüş yapacağım.</p>';
+    form.replaceWith(kutu);
+    kutu.focus();
+  }
+
+  function gonder(e) {
+    e.preventDefault();
+    var form = e.currentTarget;
+    var durum = form.querySelector(".form-durum");
+    var dugme = form.querySelector('button[type="submit"]');
+    durum.textContent = "";
+    if (!denetle(form)) return;
+    if (form.elements.botcheck.checked) return;
+
+    if (!ANAHTAR) {
+      durum.textContent = "Form henüz bağlanmadı. Şimdilik " + TELEFON + " numarasından ulaşabilirsiniz.";
+      return;
+    }
+
+    var ad = form.elements.ad.value.trim();
+    var yer = form.querySelector('input[name="yer"]:checked');
+    var veri = {
+      access_key: ANAHTAR,
+      subject: "Web sitesinden yeni mesaj: " + ad,
+      from_name: "Psikolog Ahmet Said Yarımay web sitesi",
+      "Ad Soyad": ad,
+      "Telefon": form.elements.telefon.value.trim(),
+      "Görüşme yeri": yer ? yer.value : "Belirtilmedi",
+      "Mesaj": form.elements.mesaj.value.trim() || "(Mesaj yazılmadı)",
+      "Gönderildiği sayfa": location.pathname,
+      botcheck: false
+    };
+
+    dugme.disabled = true;
+    dugme.textContent = "Gönderiliyor…";
+    fetch(ADRES, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(veri)
+    })
+      .then(function (yanit) {
+        return yanit.json().catch(function () { return {}; }).then(function (sonuc) {
+          if (!yanit.ok || !sonuc.success) throw new Error(sonuc.message || "gönderilemedi");
+        });
+      })
+      .then(function () { basarili(form); })
+      .catch(function () {
+        durum.textContent = "Mesajınız gönderilemedi. Biraz sonra tekrar deneyin ya da " + TELEFON + " numarasından arayın.";
+        dugme.disabled = false;
+        dugme.textContent = "Mesajı gönder";
+      });
+  }
+
+  function pencereKur() {
+    var dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.className = "mesaj-dugme";
+    dugme.setAttribute("aria-haspopup", "dialog");
+    dugme.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">' +
+      '<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+      '<span>Mesaj gönder</span>';
+
+    var pencere = document.createElement("dialog");
+    pencere.className = "mesaj-pencere";
+    pencere.setAttribute("aria-labelledby", "mesaj-pencere-baslik");
+    pencere.innerHTML = '<div class="pencere-ic">' +
+      '<div class="pencere-ust"><h2 id="mesaj-pencere-baslik">Mesaj gönderin</h2>' +
+      '<button type="button" class="kapat" aria-label="Kapat">×</button></div>' +
+      '<p class="form-giris">Formu doldurun, mesajınız doğrudan bana ulaşsın. En kısa sürede size dönüş yaparım.</p>' +
+      '</div>';
+    pencere.firstChild.appendChild(formOlustur());
+
+    pencere.querySelector(".kapat").addEventListener("click", function () { pencere.close(); });
+    pencere.addEventListener("click", function (e) { if (e.target === pencere) pencere.close(); });
+    dugme.addEventListener("click", function () {
+      if (typeof pencere.showModal !== "function") { location.href = "iletisim.html"; return; }
+      pencere.showModal();
+      var ilk = pencere.querySelector("input");
+      if (ilk) ilk.focus();
+    });
+
+    document.body.appendChild(dugme);
+    document.body.appendChild(pencere);
+  }
+
+  var yerinde = document.querySelector("[data-mesaj-formu]");
+  if (yerinde) yerinde.appendChild(formOlustur());
+  else pencereKur();
+})();
