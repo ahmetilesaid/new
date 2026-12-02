@@ -49,8 +49,9 @@
       '</div>' +
       '<div class="alan">' +
         '<label class="onay"><input type="checkbox" name="onay" id="' + on + '-onay" required>' +
-        '<span>Bilgilerimin yalnızca başvuruma dönüş yapılması için kullanılmasını kabul ediyorum.</span></label>' +
+        '<span>Mesajımda paylaştığım bilgilerin başvuruma dönüş yapılması amacıyla işlenmesine ve bu amaçla yurt dışındaki hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.</span></label>' +
         '<p class="alan-hata" id="' + on + '-onay-hata" hidden></p>' +
+        '<p class="ipucu onay-notu">Bilgilerinizin nasıl işlendiğini <a href="aydinlatma-metni.html" target="_blank" rel="noopener">Aydınlatma Metni</a>\'nde bulabilirsiniz.</p>' +
       '</div>' +
       '<input type="checkbox" name="botcheck" class="tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button type="submit" class="btn primary">Mesajı gönder</button>' +
