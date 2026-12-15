@@ -14,7 +14,7 @@ Yayın adresi: https://pskahmetsaidyarimay.com/
 | `style.css` | Bütün sayfaların stili |
 | `mesaj.js` | Mesaj formu penceresi |
 | `hakkimda-portre.jpg` | Portre (ana sayfa ve Hakkımda) |
-| `favicon-32.png`, `apple-touch-icon.png` | Sekme ve ana ekran simgeleri |
+| `simge-32.png`, `simge-192.png`, `apple-touch-icon.png` | Sekme ve ana ekran simgeleri |
 
 ## İletişim
 
