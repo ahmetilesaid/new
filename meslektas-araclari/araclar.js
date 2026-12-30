@@ -1,8 +1,8 @@
 /* Terapi Araçları: sahneler ve adımlar.
    Araçlara yazılanlar yalnızca ziyaretçinin tarayıcısında (sessionStorage) durur.
    Sayfanın güvenlik kuralı (connect-src 'none') dışarıya veri göndermeyi engeller. */
-/* Giriş formunu doldurmamış ziyaretçi forma yönlendirilir. */
-try{if(!localStorage.getItem("meslektas-giris"))location.replace("./")}catch(e){}
+/* Bu sekmede giriş yapmamış ziyaretçi forma yönlendirilir. */
+try{if(!sessionStorage.getItem("meslektas-giris"))location.replace("./")}catch(e){}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
