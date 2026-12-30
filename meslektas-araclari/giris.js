@@ -3,7 +3,7 @@
    Ad ve meslek, TABLO adresindeki Google E-Tablo'ya satır olarak yazılır. Tabloya
    ulaşılamazsa ya da TABLO boşsa bilgiler Web3Forms üzerinden e-posta olarak gelir.
    Form her ziyarette açılır. Ad ve meslek, sonraki girişte dolu gelsin diye ziyaretçinin
-   kendi tarayıcısında tutulur. */
+   kendi tarayıcısında tutulur. Sayfa sahibinin kendi adıyla yaptığı girişler kaydedilmez. */
 (function () {
   "use strict";
 
@@ -42,6 +42,12 @@
     return yanit.json().catch(function () { return {}; }).then(function (sonuc) {
       if (!yanit.ok || !sonuc.success) throw new Error("kaydedilemedi");
     });
+  }
+
+  // "Ahmet Said Yarımay", "ahmet yarimay" gibi yazımlar: sayfa sahibinin girişi, sayılmaz.
+  function sahibi(ad) {
+    var sade = ad.toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/\s+/g, " ").trim();
+    return /^(psk\.? |psikolog )?ahmet( sai[dt])? yarimay$/.test(sade);
   }
 
   function tabloyaYaz(ad, meslek) {
@@ -96,8 +102,8 @@
     var meslek = alan.meslek.value === "Diğer" ? alan.diger.value.trim() : alan.meslek.value;
     dugme.disabled = true;
     dugme.textContent = "Açılıyor…";
-    tabloyaYaz(ad, meslek)
-      .catch(function () { return epostaGonder(ad, meslek); })
+    var sayilir = !sahibi(ad);
+    (sayilir ? tabloyaYaz(ad, meslek).catch(function () { return epostaGonder(ad, meslek); }) : Promise.resolve())
       .then(function () {
         try {
           sessionStorage.setItem(ISARET, "1");
@@ -107,7 +113,7 @@
         dugme.disabled = false;
         dugme.textContent = "Araçlara geç";
         // Ziyaretçi sayacına yalnızca "giriş yapıldı" bilgisi gider, ad ve meslek gitmez.
-        try { if (window.umami) window.umami.track("Terapi Araçları girişi"); } catch (e) {}
+        try { if (sayilir && window.umami) window.umami.track("Terapi Araçları girişi"); } catch (e) {}
         setTimeout(function () { location.href = HEDEF; }, 250);
       })
       .catch(function () {

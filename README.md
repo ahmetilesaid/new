@@ -26,7 +26,7 @@ Yayın adresi: https://pskahmetsaidyarimay.com/
 
 Meslektaşlarla bağlantı üzerinden paylaşılan sayfa. Menüde ve `sitemap.xml` içinde yer almaz, arama motorlarına kapalıdır (`noindex`).
 
-- `index.html` ve `giris.js`: ad ve meslek soran giriş formu. Her giriş Google E-Tablo'ya yazılır (`giris.js` içindeki `TABLO` adresi). Tabloya ulaşılamazsa kayıt Web3Forms üzerinden e-postaya gelir.
+- `index.html` ve `giris.js`: ad ve meslek soran giriş formu. Her giriş Google E-Tablo'ya yazılır (`giris.js` içindeki `TABLO` adresi). Tabloya ulaşılamazsa kayıt Web3Forms üzerinden e-postaya gelir. "Ahmet Said Yarımay" adıyla yapılan girişler kaydedilmez (`giris.js` içindeki `sahibi`).
 - `araclar.html` ve `araclar.js`: araçlar. Giriş yapılmadıysa forma yönlendirir.
 - `yazi/`: yazı tipleri (dışarıdan yüklenmez).
 
