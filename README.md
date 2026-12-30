@@ -22,6 +22,14 @@ Yayın adresi: https://pskahmetsaidyarimay.com/
 - İletişim sayfasındaki "Site üzerinden mesaj gönderin" düğmesi ve diğer sayfalarda sağ alttaki "Mesaj gönder" düğmesi mesaj formunu bir pencerede açar (`mesaj.js`).
 - Form mesajları Web3Forms üzerinden e-postaya gelir. Erişim anahtarı `mesaj.js` dosyasının başındaki `ANAHTAR` satırındadır.
 
+## Terapi Araçları (`meslektas-araclari/`)
+
+Meslektaşlarla bağlantı üzerinden paylaşılan sayfa. Menüde ve `sitemap.xml` içinde yer almaz, arama motorlarına kapalıdır (`noindex`).
+
+- `index.html` ve `giris.js`: ad ve meslek soran giriş formu. Kayıtlar iletişim formuyla aynı Web3Forms anahtarı üzerinden e-postaya gelir.
+- `araclar.html` ve `araclar.js`: araçlar. Giriş yapılmadıysa forma yönlendirir.
+- `yazi/`: yazı tipleri (dışarıdan yüklenmez).
+
 ## Güncelleme
 
 Bir dosyayı GitHub'da açıp kalem simgesiyle düzenlemen ve kaydetmen yeterli. Site bir iki dakika içinde yeni hâliyle yayına çıkar.
