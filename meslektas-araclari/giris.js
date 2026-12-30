@@ -32,8 +32,6 @@
     isaretle(alan.ad, alan.ad.value.trim().length >= 2 ? "" : "Adınızı yazın.");
     isaretle(alan.meslek, alan.meslek.value ? "" : "Mesleğinizi seçin.");
     isaretle(alan.diger, !diger || alan.diger.value.trim().length >= 2 ? "" : "Mesleğinizi yazın.");
-    isaretle(alan.okudum, alan.okudum.checked ? "" : "Devam etmek için bu kutuyu işaretleyin.");
-    isaretle(alan.riza, alan.riza.checked ? "" : "Formu göndermek için bu kutu gerekli. İstemiyorsanız e-posta ile yazabilirsiniz.");
     var ilk = form.querySelector('[aria-invalid="true"]');
     if (ilk) ilk.focus();
     return !ilk;
@@ -62,8 +60,6 @@
         "Ad Soyad": ad,
         "Meslek": meslek,
         "Giriş zamanı": new Date().toLocaleString("tr-TR"),
-        "Aydınlatma metni": "Okudum kutusu işaretlendi",
-        "Yurt dışına aktarım": "Açık rıza verildi",
         botcheck: false
       })
     })
