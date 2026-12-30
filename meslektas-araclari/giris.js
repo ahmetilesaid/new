@@ -44,10 +44,11 @@
     });
   }
 
-  // "Ahmet Said Yarımay", "ahmet yarimay" gibi yazımlar: sayfa sahibinin girişi, sayılmaz.
+  // "Ahmet Said Yarımay", "ahmet yarimay" gibi yazımlar sayfa sahibinin girişidir, sayılmaz.
+  // "Deneme Kaydı" adı da sınama girişleri için ayrıldı.
   function sahibi(ad) {
     var sade = ad.toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/\s+/g, " ").trim();
-    return /^(psk\.? |psikolog )?ahmet( sai[dt])? yarimay$/.test(sade);
+    return sade === "deneme kaydi" || /^(psk\.? |psikolog )?ahmet( sai[dt])? yarimay$/.test(sade);
   }
 
   function tabloyaYaz(ad, meslek) {
